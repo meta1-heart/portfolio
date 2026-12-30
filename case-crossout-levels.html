@@ -3,7 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0f'/><text x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%234f8fff'>NB</text></svg>">
 <title>Case Study: Crossout Mobile Level Design — Nikolai Borodin</title>
+<meta name="description" content="How I designed, built, and shipped 15+ PvP and PvE maps for Crossout Mobile: design principles, production pipeline, and post-launch iteration with heatmaps.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Case Study: Crossout Mobile Level Design — Nikolai Borodin">
+<meta property="og:description" content="How I designed, built, and shipped 15+ PvP and PvE maps for Crossout Mobile: design principles, production pipeline, and post-launch iteration with heatmaps.">
+<meta property="og:url" content="https://meta1-heart.github.io/portfolio/case-crossout-levels.html">
+<meta property="og:image" content="https://meta1-heart.github.io/portfolio/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +49,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
 a:hover { color: #7aadff; }
-img { max-width: 100%; display: block; border-radius: var(--radius); }
+img { max-width: 100%; height: auto; display: block; border-radius: var(--radius); }
 body::before {
   content: '';
   position: fixed;
@@ -317,7 +327,7 @@ nav {
     </ol>
 
     <div class="case-image">
-      <img src="images/substation_scheme_lines.png" alt="Top-down layout diagram showing lanes, arenas, sniper positions, and flanking routes">
+      <img src="images/substation_scheme_lines.webp" alt="Top-down layout diagram showing lanes, arenas, sniper positions, and flanking routes" width="1274" height="1137" loading="lazy">
       <div class="case-image-caption">Example top-down layout showing the road network, symmetry axis, key arenas, sniper positions (S), and flanking shortcuts (dashed).</div>
     </div>
   </div>
@@ -338,7 +348,7 @@ nav {
     </p>
 
     <div class="case-image">
-      <img src="images/substation_refsearch.png" alt="Reference images and mood board">
+      <img src="images/substation_refsearch.webp" alt="Reference images and mood board" width="1720" height="827" loading="lazy">
       <div class="case-image-caption">Reference collection for map concept — visual themes, real-world locations, architectural elements.</div>
     </div>
 
@@ -359,11 +369,11 @@ nav {
 
     <div class="image-grid">
       <div class="case-image">
-        <img src="images/substation_blockout.png" alt="Blockout screenshot — top-down view">
+        <img src="images/substation_blockout.webp" alt="Blockout screenshot — top-down view" width="995" height="556" loading="lazy">
         <div class="case-image-caption">Blockout: top-down view showing road layout and arena volumes.</div>
       </div>
       <div class="case-image">
-        <img src="images/substation_blockout2.png" alt="Blockout screenshot — player perspective">
+        <img src="images/substation_blockout2.webp" alt="Blockout screenshot — player perspective" width="991" height="555" loading="lazy">
         <div class="case-image-caption">Blockout: player perspective testing scale and sight lines.</div>
       </div>
     </div>
@@ -380,11 +390,11 @@ nav {
 
     <div class="image-grid">
       <div class="case-image">
-        <img src="images/substation_final.png" alt="Final in-game screenshot 1">
+        <img src="images/substation_final.webp" alt="Final in-game screenshot 1" width="1611" height="903" loading="lazy">
         <div class="case-image-caption">Final art pass — in-game environment with lighting and props.</div>
       </div>
       <div class="case-image">
-        <img src="images/substation_final2.png" alt="Final in-game screenshot 2">
+        <img src="images/substation_final2.webp" alt="Final in-game screenshot 2" width="1609" height="904" loading="lazy">
         <div class="case-image-caption">Final art pass — different angle showing composition and atmosphere.</div>
       </div>
     </div>
@@ -395,7 +405,7 @@ nav {
     </p>
 
     <div class="case-image">
-      <img src="images/substation_heatmap.png" alt="Heatmap example showing player engagement zones">
+      <img src="images/substation_heatmap.webp" alt="Heatmap example showing player engagement zones" width="844" height="577" loading="lazy">
       <div class="case-image-caption">Post-launch heatmap analysis — identifying engagement clusters and dead zones for balance tuning.</div>
     </div>
   </div>
@@ -414,11 +424,11 @@ nav {
 
       <div class="image-grid">
         <div class="case-image" style="margin:0">
-          <img src="images/substation_blockout3.png" alt="Substation — blockout">
+          <img src="images/substation_blockout3.webp" alt="Substation — blockout" width="990" height="556" loading="lazy">
           <div class="case-image-caption">Blockout stage</div>
         </div>
         <div class="case-image" style="margin:0">
-          <img src="images/substation_final3.png" alt="Substation — final">
+          <img src="images/substation_final3.webp" alt="Substation — final" width="1614" height="910" loading="lazy">
           <div class="case-image-caption">Final in-game</div>
         </div>
       </div>
@@ -439,11 +449,11 @@ nav {
 
       <div class="image-grid">
         <div class="case-image" style="margin:0">
-          <img src="images/dam_blockout.png" alt="Frozen Dam — blockout">
+          <img src="images/dam_blockout.webp" alt="Frozen Dam — blockout" width="1137" height="575" loading="lazy">
           <div class="case-image-caption">Blockout stage</div>
         </div>
         <div class="case-image" style="margin:0">
-          <img src="images/dam_final.png" alt="Frozen Dam — final">
+          <img src="images/dam_final.webp" alt="Frozen Dam — final" width="1720" height="879" loading="lazy">
           <div class="case-image-caption">Final in-game</div>
         </div>
       </div>
@@ -463,7 +473,7 @@ nav {
       <div class="map-meta">PvP · Level Design (gameplay, greybox, metrics, flow, lighting, composition)</div>
 
       <div class="case-image">
-        <img src="images/sinto_final.png" alt="Sinto City — final in-game">
+        <img src="images/sinto_final.webp" alt="Sinto City — final in-game" width="1720" height="761" loading="lazy">
         <div class="case-image-caption">Sinto City — urban PvP environment.</div>
       </div>
 

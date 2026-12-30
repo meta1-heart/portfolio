@@ -10,11 +10,13 @@
 <meta property="og:title" content="Nikolai Borodin — Game & Systems Designer">
 <meta property="og:description" content="7+ years designing systems, economies, and multiplayer spaces. Atomic Heart universe (UE5), Crossout Mobile, and independent releases on Steam and mobile.">
 <meta property="og:url" content="https://meta1-heart.github.io/portfolio/">
-<meta property="og:image" content="https://meta1-heart.github.io/portfolio/images/og-cover.png">
+<meta property="og:image" content="https://meta1-heart.github.io/portfolio/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nikolai Borodin — Game & Systems Designer">
 <meta name="twitter:description" content="7+ years designing systems, economies, and multiplayer spaces for live-service titles.">
-<meta name="twitter:image" content="https://meta1-heart.github.io/portfolio/images/og-cover.png">
+<meta name="twitter:image" content="https://meta1-heart.github.io/portfolio/images/og-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -132,6 +134,7 @@ nav {
 
 /* ===== HERO ===== */
 .hero {
+  max-width: none; /* full-bleed: overrides the shared section width */
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -174,7 +177,7 @@ nav {
   -webkit-mask-image: radial-gradient(ellipse 90% 80% at 65% 35%, black 0%, transparent 75%);
   mask-image: radial-gradient(ellipse 90% 80% at 65% 35%, black 0%, transparent 75%);
 }
-/* Optional hero backdrop: images/hero.jpg, shown via <img> with a brightness lift
+/* Optional hero backdrop: images/hero.webp, shown via <img> with a brightness lift
    so dark screenshots stay readable. Overlay darkens only the left text zone. */
 .hero-backdrop {
   position: absolute;
@@ -204,7 +207,7 @@ nav {
   }
 }
 .hero-inner {
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width) - 80px); /* lines up with section content */
   margin: 0 auto;
   width: 100%;
   position: relative;
@@ -651,6 +654,15 @@ section {
   border-color: var(--accent);
   color: var(--accent);
 }
+/* Full-width featured card: art on the left, text on the right */
+.featured-card.wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+.featured-card.wide .featured-thumb { flex: 0 0 50%; width: 50%; height: auto; min-height: 290px; }
+.featured-card.wide .featured-thumb img { position: absolute; inset: 0; }
+.featured-card.wide .featured-badge { top: auto; bottom: 12px; }
+.featured-card.wide .featured-body { padding: 28px 30px; }
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -839,6 +851,10 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   .cases-grid { grid-template-columns: 1fr; }
   .skills-grid { grid-template-columns: 1fr 1fr; }
   .projects-grid { grid-template-columns: 1fr 1fr; }
+  .featured-card.wide { flex-direction: column; }
+  .featured-card.wide .featured-thumb { flex: none; width: 100%; height: 320px; min-height: 0; }
+  .featured-card.wide .featured-thumb img { object-position: center top; }
+  .featured-card.wide .featured-body { padding: 20px 22px 22px; }
 }
 @media (max-width: 600px) {
   .nav-toggle { display: flex; }
@@ -861,6 +877,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   .skills-grid { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
   .featured-grid { grid-template-columns: 1fr; }
+  .featured-card.wide .featured-thumb { height: 220px; }
   .about-stats { grid-template-columns: 1fr; }
   .hero-cta { flex-direction: column; }
   .btn { width: 100%; justify-content: center; }
@@ -887,7 +904,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="hero-backdrop"><img src="images/hero.jpg" alt="" aria-hidden="true" onerror="this.remove()"></div>
+  <div class="hero-backdrop"><img src="images/hero.webp" alt="" aria-hidden="true" onerror="this.remove()"></div>
   <div class="hero-grid"></div>
   <div class="hero-inner">
     <div class="hero-tag fade-in">Game & Systems Designer</div>
@@ -935,7 +952,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
         <div class="stat-label">Shipped Multiplayer Maps</div>
       </div>
       <div class="stat-card">
-        <div class="stat-number">5</div>
+        <div class="stat-number">6</div>
         <div class="stat-label">Shipped Titles</div>
       </div>
       <div class="stat-card">
@@ -1026,7 +1043,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 
     <a href="case-crossout-systems.html" class="case-card fade-in stagger-1">
       <div class="case-thumb">
-        <img src="images/crossout.png" alt="Crossout Mobile — systems, balance and economy case study" loading="lazy">
+        <img src="images/crossout.webp" alt="Crossout Mobile — systems, balance and economy case study" loading="lazy">
       </div>
       <div class="case-body">
         <div class="case-category">Systems Design</div>
@@ -1038,7 +1055,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 
     <a href="case-crossout-levels.html" class="case-card fade-in stagger-2">
       <div class="case-thumb">
-        <img src="images/crossout2.png" alt="Crossout Mobile — multiplayer map design case study" loading="lazy">
+        <img src="images/crossout2.webp" alt="Crossout Mobile — multiplayer map design case study" loading="lazy">
       </div>
       <div class="case-body">
         <div class="case-category">Level Design</div>
@@ -1050,7 +1067,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 
     <a href="case-mundfish.html" class="case-card fade-in stagger-3">
       <div class="case-thumb">
-        <img src="images/the_cube.png" alt="The CUBE and Atomic Heart DLC 1 — UE5 multiplayer environments" loading="lazy">
+        <img src="images/the_cube.webp" alt="The CUBE and Atomic Heart DLC 1 — UE5 multiplayer environments" loading="lazy">
       </div>
       <div class="case-body">
         <div class="case-category">Level & Combat Design</div>
@@ -1062,7 +1079,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 
     <a href="case-openworld.html" class="case-card fade-in stagger-4">
       <div class="case-thumb">
-        <img src="images/emr_11.png" alt="Open-world exploration — 2x2 km environment design" loading="lazy">
+        <img src="images/emr_11.webp" alt="Open-world exploration — 2x2 km environment design" loading="lazy">
       </div>
       <div class="case-body">
         <div class="case-category">World Design</div>
@@ -1088,16 +1105,35 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   <div class="projects-subtitle fade-in">Shipped &amp; In Development</div>
   <div class="featured-grid">
 
-    <div class="featured-card fade-in stagger-1">
+    <div class="featured-card wide fade-in stagger-1">
       <div class="featured-thumb">
-        <img src="images/harvestskies.jpg" alt="Harvest Skies: Crop Dusting Simulator" loading="lazy">
-        <div class="featured-badge">In Development · Playtest Live</div>
+        <img src="images/tidybakery.webp" alt="Tidy Bakery — key art with pig-shaped buns on a wooden tray" loading="lazy">
+        <div class="featured-badge live">Shipped Dec 2026 · Very Positive on Steam</div>
+      </div>
+      <div class="featured-body">
+        <div class="featured-title">Tidy Bakery</div>
+        <div class="featured-meta">Co-Founder · Game Design &amp; Code · Bun Games · Team of 2 · UE5</div>
+        <div class="featured-desc">
+          Cozy first-person organizing game: put about 3,000 pastries back on their shelves while Grandpa's cat undoes your work. I own game design, code, and architecture: the sorting loop, the upgrade economy and abilities, cat behavior, and the in-editor tools for tuning the economy and validating the level. Self-published on Steam and Epic in 12 languages, with 97% positive Steam reviews in the first three weeks and patches driven by player feedback.
+        </div>
+        <div class="featured-links">
+          <a href="https://store.steampowered.com/app/5322140/Tidy_Bakery/" target="_blank" class="store-chip">Steam Page ↗</a>
+          <a href="https://store.epicgames.com/p/tidy-bakery-a364d8" target="_blank" class="store-chip">Epic Games ↗</a>
+          <a href="https://youtu.be/lcDBL4ZYvEs" target="_blank" class="store-chip">Trailer ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-card fade-in stagger-2">
+      <div class="featured-thumb">
+        <img src="images/harvestskies.webp" alt="Harvest Skies: Crop Dusting Simulator" loading="lazy">
+        <div class="featured-badge">In Development · Coming Q2 2027</div>
       </div>
       <div class="featured-body">
         <div class="featured-title">Harvest Skies: Crop Dusting Simulator</div>
         <div class="featured-meta">Game & Level Designer · Digital Chiefs Studio · Team of 4</div>
         <div class="featured-desc">
-          Flight-management sim about growing a crop-dusting business from one rusty biplane. I own the core loop and systems design: contract economy, plane &amp; character progression, chemical mixing, in-game shop, salvage &amp; recycling loop, and day-based event and quest scripting that drives story progression.
+          Flight-management sim about growing a crop-dusting business from one rusty biplane. I own the core loop and systems design: contract economy, plane &amp; character progression, chemical mixing, in-game shop, salvage &amp; recycling loop, and day-based event and quest scripting that drives story progression. The October 2026 playtest drew 31,755 players, with median playtime up from 27 to 46 minutes since the first one.
         </div>
         <div class="featured-links">
           <a href="https://store.steampowered.com/app/4110140/Harvest_Skies_Crop_Dusting_Simulator/" target="_blank" class="store-chip">Steam Page ↗</a>
@@ -1105,9 +1141,9 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
       </div>
     </div>
 
-    <div class="featured-card fade-in stagger-2">
+    <div class="featured-card fade-in stagger-3">
       <div class="featured-thumb">
-        <img src="images/plume.jpg" alt="Plume 3D Coloring Book" loading="lazy">
+        <img src="images/plume.webp" alt="Plume 3D Coloring Book" loading="lazy">
         <div class="featured-badge live">Shipped · Live on Both Stores</div>
       </div>
       <div class="featured-body">
@@ -1129,7 +1165,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   <div class="projects-grid">
 
     <a href="https://docs.google.com/document/d/12vufS51g7hcw4WJ_ABE-tXkFT1FsLCmWzaPwhgfEYIo/" target="_blank" class="project-card fade-in stagger-1">
-      <div class="project-thumb"><img src="images/arctic.png" alt="Arctic Station — stealth action level greybox in UE5" loading="lazy"></div>
+      <div class="project-thumb"><img src="images/arctic.webp" alt="Arctic Station — stealth action level greybox in UE5" loading="lazy"></div>
       <div class="project-body">
         <div class="project-title">Arctic Station</div>
         <div class="project-meta">Level Design · Unreal Engine 5</div>
@@ -1138,7 +1174,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
     </a>
 
     <a href="https://docs.google.com/document/d/1lhnSeh6IfjCaasQsdGjVw4jHA4IHUAu0PQpVGAW9_04/edit" target="_blank" class="project-card fade-in stagger-2">
-      <div class="project-thumb"><img src="images/police.png" alt="Police Department — Rainbow Six Siege inspired level greybox" loading="lazy"></div>
+      <div class="project-thumb"><img src="images/police.webp" alt="Police Department — Rainbow Six Siege inspired level greybox" loading="lazy"></div>
       <div class="project-body">
         <div class="project-title">Police Department</div>
         <div class="project-meta">Level Design · Unreal Engine 5</div>
@@ -1147,7 +1183,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
     </a>
 
     <a href="https://docs.google.com/document/d/1PMAnbtH7BczGnMbM0bVNjWiW8RI2mECzOVxnPKfERVw/edit#heading=h.8klu971esbjk" target="_blank" class="project-card fade-in stagger-3">
-      <div class="project-thumb"><img src="images/gow.png" alt="Ruined City — PvP third-person action level greybox" loading="lazy"></div>
+      <div class="project-thumb"><img src="images/gow.webp" alt="Ruined City — PvP third-person action level greybox" loading="lazy"></div>
       <div class="project-body">
         <div class="project-title">Ruined City</div>
         <div class="project-meta">Level Design · Unreal Engine 5</div>
@@ -1156,7 +1192,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
     </a>
 
     <a href="https://www.artstation.com/artwork/V21wPg" target="_blank" class="project-card fade-in stagger-4">
-      <div class="project-thumb"><img src="images/walls.png" alt="Breathing Walls — horror environment lighting study" loading="lazy"></div>
+      <div class="project-thumb"><img src="images/walls.webp" alt="Breathing Walls — horror environment lighting study" loading="lazy"></div>
       <div class="project-body">
         <div class="project-title">Breathing Walls</div>
         <div class="project-meta">Level Art · Unreal Engine 5</div>
@@ -1165,7 +1201,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
     </a>
 
     <a href="https://docs.google.com/document/d/1t-bRWqwcC_9GL4jxN9En6cxTz2Kq8-iPZSHX8Np6BK0/edit" target="_blank" class="project-card fade-in stagger-5">
-      <div class="project-thumb"><img src="images/zombie.png" alt="Motel — top-down survival level speed build" loading="lazy"></div>
+      <div class="project-thumb"><img src="images/zombie.webp" alt="Motel — top-down survival level speed build" loading="lazy"></div>
       <div class="project-body">
         <div class="project-title">Motel</div>
         <div class="project-meta">Level Design · Unity</div>
@@ -1174,7 +1210,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
     </a>
 
     <a href="https://www.artstation.com/artwork/mzNkq8" target="_blank" class="project-card fade-in stagger-6">
-      <div class="project-thumb"><img src="images/temple.png" alt="Abandoned Temple — environment art composition study" loading="lazy"></div>
+      <div class="project-thumb"><img src="images/temple.webp" alt="Abandoned Temple — environment art composition study" loading="lazy"></div>
       <div class="project-body">
         <div class="project-title">Abandoned Temple</div>
         <div class="project-meta">Level Art · Unreal Engine 4</div>

@@ -3,7 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0f'/><text x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%234f8fff'>NB</text></svg>">
 <title>Case Study: Systems Design — Nikolai Borodin</title>
+<meta name="description" content="Two Crossout Mobile systems reworks: a new vehicle carrying capacity model and distinct weapon archetypes, validated with live production data.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Case Study: Systems Design — Nikolai Borodin">
+<meta property="og:description" content="Two Crossout Mobile systems reworks: a new vehicle carrying capacity model and distinct weapon archetypes, validated with live production data.">
+<meta property="og:url" content="https://meta1-heart.github.io/portfolio/case-crossout-systems.html">
+<meta property="og:image" content="https://meta1-heart.github.io/portfolio/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +51,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
 a:hover { color: #7aadff; }
-img { max-width: 100%; display: block; border-radius: var(--radius); }
+img { max-width: 100%; height: auto; display: block; border-radius: var(--radius); }
 
 body::before {
   content: '';
@@ -689,7 +699,7 @@ nav {
     </p>
 
     <div class="case-image">
-      <img src="images/carrying-capacity-diagram.png" alt="Resource model diagram showing the relationship between cabin, movement parts, weapons, and resource flows">
+      <img src="images/carrying-capacity-diagram.webp" alt="Resource model diagram showing the relationship between cabin, movement parts, weapons, and resource flows" width="1720" height="975" loading="lazy">
       <div class="case-image-caption">
         System diagram: resource flow between cabin, engines, movement parts, weapons, and structural parts. Yellow = cabin-defined parameters, Green = adds resource, Red = consumes resource, Dashed blue = new mechanics introduced in the rework.
       </div>

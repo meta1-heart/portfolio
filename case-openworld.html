@@ -3,7 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0f'/><text x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%234f8fff'>NB</text></svg>">
 <title>Case Study: Open-World Extraction Shooter — Nikolai Borodin</title>
+<meta name="description" content="Designing a 2×2 km PvPvE map for a vehicular extraction shooter: procedural biome rules, POI distribution, road network, and danger gradient.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Case Study: Open-World Extraction Shooter — Nikolai Borodin">
+<meta property="og:description" content="Designing a 2×2 km PvPvE map for a vehicular extraction shooter: procedural biome rules, POI distribution, road network, and danger gradient.">
+<meta property="og:url" content="https://meta1-heart.github.io/portfolio/case-openworld.html">
+<meta property="og:image" content="https://meta1-heart.github.io/portfolio/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +49,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
 a:hover { color: #7aadff; }
-img { max-width: 100%; display: block; border-radius: var(--radius); }
+img { max-width: 100%; height: auto; display: block; border-radius: var(--radius); }
 body::before {
   content: '';
   position: fixed;
@@ -308,7 +318,7 @@ nav {
     </div>
 
     <div class="case-image">
-      <img src="images/emr_6.png" alt="Screenshot: varied biome landscape showing terrain transitions">
+      <img src="images/emr_6.webp" alt="Screenshot: varied biome landscape showing terrain transitions" width="1016" height="537" loading="lazy">
       <div class="case-image-caption">World overview showing biome variety — forests, open fields, river crossings, and settlement infrastructure across the 2×2 km map.</div>
     </div>
   </div>
@@ -396,7 +406,7 @@ nav {
     </div>
 
     <div class="case-image">
-      <img src="images/emr_7.png" alt="Screenshot: railway network through varied terrain">
+      <img src="images/emr_7.webp" alt="Screenshot: railway network through varied terrain" width="1280" height="718" loading="lazy">
       <div class="case-image-caption">Multi-tier road infrastructure — paved highways connecting major settlements, dirt roads threading through forests, and off-road terrain as risky shortcuts.</div>
     </div>
   </div>
@@ -423,11 +433,11 @@ nav {
 
     <div class="image-grid">
       <div class="case-image">
-        <img src="images/emr_3.png" alt="Screenshot: landmark visible from distance">
+        <img src="images/emr_3.webp" alt="Screenshot: landmark visible from distance" width="1280" height="722" loading="lazy">
         <div class="case-image-caption">Landmark navigation — distinctive structures visible across the map help players orient without a minimap.</div>
       </div>
       <div class="case-image">
-        <img src="images/emr_9.png" alt="Screenshot: environmental cue near a POI">
+        <img src="images/emr_9.webp" alt="Screenshot: environmental cue near a POI" width="1280" height="720" loading="lazy">
         <div class="case-image-caption">Environmental cues — visual hints like smoke, damaged structures, or tire tracks signal nearby points of interest.</div>
       </div>
     </div>
