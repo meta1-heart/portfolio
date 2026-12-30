@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0f'/><text x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%234f8fff'>NB</text></svg>">
+<title>Case Study: Tidy Bakery — Nikolai Borodin</title>
+<meta name="description" content="Designing a cozy game with no timers and no way to fail: the sorting loop, an economy priced from the level itself, and a cat rebuilt after playtest feedback.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Case Study: Tidy Bakery — Nikolai Borodin">
+<meta property="og:description" content="Designing a cozy game with no timers and no way to fail: the sorting loop, an economy priced from the level itself, and a cat rebuilt after playtest feedback.">
+<meta property="og:url" content="https://meta1-heart.github.io/portfolio/case-tidybakery.html">
+<meta property="og:image" content="https://meta1-heart.github.io/portfolio/images/og-tidy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-card: #16161f;
+  --bg-card-hover: #1c1c28;
+  --text-primary: #e8e8ed;
+  --text-secondary: #9494a3;
+  --text-muted: #5e5e6e;
+  --accent: #4f8fff;
+  --accent-dim: #3a6fd4;
+  --accent-glow: rgba(79, 143, 255, 0.15);
+  --accent-warm: #ff6f4f;
+  --accent-green: #4fcc7a;
+  --accent-yellow: #f0c040;
+  --border: #22222e;
+  --border-light: #2a2a38;
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --max-width: 860px;
+  --radius: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+a:hover { color: #7aadff; }
+img { max-width: 100%; height: auto; display: block; border-radius: var(--radius); }
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+
+/* === NAV === */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+.nav-logo span { color: var(--accent); }
+.nav-back {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.nav-back:hover { color: var(--text-primary); }
+
+/* === HERO === */
+.case-hero {
+  padding: 140px 40px 60px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+.case-hero-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.case-hero-label::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--accent);
+}
+.case-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.case-hero-desc {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 640px;
+  line-height: 1.75;
+  margin-bottom: 32px;
+}
+.case-meta {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.meta-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.meta-value {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* === CONTENT === */
+.case-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px 100px;
+}
+
+.case-section {
+  margin-bottom: 64px;
+}
+.case-section-number {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent-dim);
+  margin-bottom: 8px;
+}
+.case-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+.case-section p {
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.case-section p strong {
+  color: var(--text-primary);
+}
+
+/* === CALLOUT BOXES === */
+.callout {
+  background: var(--bg-card);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.callout.problem {
+  border-left-color: var(--accent-warm);
+}
+.callout.solution {
+  border-left-color: var(--accent-green);
+}
+.callout.insight {
+  border-left-color: var(--accent-yellow);
+}
+.callout-title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.callout.problem .callout-title { color: var(--accent-warm); }
+.callout.solution .callout-title { color: var(--accent-green); }
+.callout.insight .callout-title { color: var(--accent-yellow); }
+.callout p {
+  color: var(--text-secondary);
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* === STATS ROW === */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 32px 0;
+}
+.stat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+.stat-box-number {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-box-number.red { color: var(--accent-warm); }
+.stat-box-number.blue { color: var(--accent); }
+.stat-box-number.green { color: var(--accent-green); }
+.stat-box-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* === IMAGE === */
+.case-image {
+  margin: 32px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+.case-image img {
+  width: 100%;
+  border-radius: 0;
+}
+.case-image-caption {
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-style: italic;
+  border-top: 1px solid var(--border);
+}
+
+/* === PROCESS LIST === */
+.process-list {
+  list-style: none;
+  margin: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.process-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.process-number {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-glow);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.process-text {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.process-text strong { color: var(--text-primary); }
+
+/* === RESOURCE MODEL === */
+.resource-model {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin: 28px 0;
+}
+.resource-model h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+.resource-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.resource-item {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-primary);
+}
+.resource-item-name {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.resource-item-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.resource-item.cabin .resource-item-name { color: var(--accent-yellow); }
+.resource-item.mover .resource-item-name { color: var(--accent-green); }
+.resource-item.bonus .resource-item-name { color: var(--accent); }
+
+/* === TABLE === */
+.case-table-wrap {
+  overflow-x: auto;
+  margin: 28px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.case-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-family: var(--font-body);
+}
+.case-table th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.case-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.case-table tr:last-child td { border-bottom: none; }
+.case-table tr:hover td { background: rgba(79, 143, 255, 0.03); }
+.case-table .highlight-cell { color: var(--accent); font-weight: 600; }
+.case-table .warn-cell { color: var(--accent-warm); font-weight: 600; }
+.case-table .good-cell { color: var(--accent-green); font-weight: 600; }
+
+/* === DIVIDER === */
+.case-divider {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 48px 0;
+}
+
+/* === FOOTER NAV === */
+.case-footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+}
+.case-nav-link {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s;
+}
+.case-nav-link:hover { color: var(--text-primary); }
+
+/* === ANIMATIONS === */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 700px) {
+  .case-hero { padding: 120px 24px 40px; }
+  .case-content { padding: 0 24px 80px; }
+  nav { padding: 14px 20px; }
+  .stats-row { grid-template-columns: 1fr; }
+  .resource-grid { grid-template-columns: 1fr; }
+  .case-meta { gap: 20px; }
+}
+/* === WEAPON ARCHETYPE CARDS === */
+.case-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  padding: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  position: sticky;
+  top: 62px;
+  z-index: 100;
+}
+.case-tab {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 12px 16px;
+  border-radius: 7px;
+  transition: all 0.25s;
+}
+.case-tab:hover { color: var(--text-primary); background: rgba(255,255,255,0.03); }
+.case-tab.active {
+  color: var(--text-primary);
+  background: rgba(79, 143, 255, 0.1);
+  border: 1px solid rgba(79, 143, 255, 0.2);
+}
+@media (max-width: 700px) {
+  .case-tabs { flex-direction: column; top: 56px; }
+  .case-tab { font-size: 0.78rem; padding: 10px 12px; }
+}
+.archetype-section {
+  margin: 28px 0;
+}
+.archetype-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+.archetype-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.archetype-grid.three-col {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.archetype-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: border-color 0.3s;
+}
+.archetype-card:hover { border-color: var(--border-light); }
+.archetype-card-icon { font-size: 1.3rem; margin-bottom: 8px; }
+.archetype-card-name {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.archetype-card-role {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.archetype-card-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.archetype-card-perk {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--accent-yellow);
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  .archetype-grid, .archetype-grid.three-col { grid-template-columns: 1fr; }
+}
+
+/* === TIDY BAKERY CASE === */
+.stat-box-number.yellow { color: var(--accent-yellow); }
+.case-image video { width: 100%; height: auto; display: block; }
+.case-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+.case-pair .case-image { margin: 0; }
+.case-table td { white-space: normal; vertical-align: top; }
+.case-table td:first-child { color: var(--text-primary); font-weight: 500; }
+.budget-bar { display: flex; margin: 28px 0 8px; border-radius: 8px; overflow: hidden; font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; }
+.budget-bar div { padding: 14px 16px; }
+.budget-bar .spend { flex: 0 0 80%; background: rgba(79, 143, 255, 0.22); color: var(--text-primary); }
+.budget-bar .rest { flex: 1; background: rgba(79, 204, 122, 0.18); color: var(--accent-green); }
+.case-section p.budget-note { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 28px; }
+.store-link {
+  display: inline-block; font-family: var(--font-display); font-size: 0.88rem; font-weight: 600;
+  padding: 14px 24px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text-primary); transition: all 0.25s; margin: 16px 8px 0 0;
+}
+.store-link:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 700px) { .case-pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">NB<span>.</span></a>
+  <a href="index.html#cases" class="nav-back">← Back to Portfolio</a>
+</nav>
+
+<!-- HERO -->
+<div class="case-hero">
+  <div class="case-hero-label fade-in">Game & Systems Design Case Study</div>
+  <h1 class="fade-in">Tidy Bakery: Keeping a Game You Can't Lose Interesting</h1>
+  <p class="case-hero-desc fade-in">
+    How I designed the sorting loop, the economy, and one difficult cat for a cozy first-person game, and what changed after playtests and launch.
+  </p>
+  <div class="case-meta fade-in">
+    <div class="meta-item">
+      <span class="meta-label">Project</span>
+      <span class="meta-value">Tidy Bakery</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Studio</span>
+      <span class="meta-value">Bun Games (team of 2)</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Role</span>
+      <span class="meta-value">Co-Founder, Game Designer & Architect</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Engine</span>
+      <span class="meta-value">Unreal Engine 5</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Released</span>
+      <span class="meta-value">December 2026, Steam & Epic</span>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="case-content">
+
+  <div class="case-section fade-in">
+    <div class="case-section-number">01</div>
+    <h2>The Project</h2>
+    <p>
+      Your grandpa leaves you his bakery, his old cat, and about 3,000 pastries on the floor. You pick them up, find the right tray, and put everything back. There are <strong>no timers, no penalties, and no way to fail</strong>.
+    </p>
+    <p>
+      We made it as a team of two. I own game design and technical architecture. The code was written by Claude, an AI coding assistant, working to my designs, specs, and reviews. My co-founder Victoria Borodina leads the project, UX/UI, sound, art, and creative direction.
+    </p>
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-box-number blue">~3,000</div>
+        <div class="stat-box-label">Items to sort onto<br>150+ trays and shelves</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-number yellow">14 weeks</div>
+        <div class="stat-box-label">From first commit<br>to Steam release</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-number green">97%</div>
+        <div class="stat-box-label">Positive Steam reviews<br>(125 in the first three weeks)</div>
+      </div>
+    </div>
+    <div class="case-pair">
+      <div class="case-image">
+        <img src="images/tidy_mess.webp" alt="Bakery room with pastries scattered over the floor" width="1600" height="900" loading="lazy">
+        <div class="case-image-caption">The room at the start</div>
+      </div>
+      <div class="case-image">
+        <img src="images/tidy_clean.webp" alt="The same bakery room with every pastry on its tray" width="1600" height="900" loading="lazy">
+        <div class="case-image-caption">The same room, sorted</div>
+      </div>
+    </div>
+    <a href="https://store.steampowered.com/app/5322140/Tidy_Bakery/" target="_blank" class="store-link">View on Steam</a>
+    <a href="https://store.epicgames.com/p/tidy-bakery-a364d8" target="_blank" class="store-link">Epic Games</a>
+    <a href="https://youtu.be/lcDBL4ZYvEs" target="_blank" class="store-link">Trailer</a>
+  </div>
+
+  <hr class="case-divider">
+
+  <div class="case-section fade-in">
+    <div class="case-section-number">02</div>
+    <h2>The Challenge</h2>
+    <p>
+      Remove failure and time pressure, and most of the usual tools for keeping a player engaged go with them. What is left is one verb, repeated about 3,000 times.
+    </p>
+    <div class="callout problem">
+      <div class="callout-title">Design Question</div>
+      <p>How do you keep one simple action satisfying for hours, without adding pressure that would break the cozy promise?</p>
+    </div>
+    <p>
+      I worked on it from three sides: <strong>the feel</strong> of a single placement, <strong>an economy</strong> that changes how you tidy as the room fills up, and <strong>a cat</strong> that brings surprise into a game with no enemies.
+    </p>
+  </div>
+
+  <hr class="case-divider">
+
+  <div class="case-section fade-in">
+    <div class="case-section-number">03</div>
+    <h2>Making One Placement Feel Good</h2>
+    <p>
+      The player repeats this action more than any other, so it got the most polish. Each step answers a question before the player has to ask it.
+    </p>
+    <ol class="process-list">
+      <li class="process-item">
+        <span class="process-number">1</span>
+        <span class="process-text"><strong>Where will it go?</strong> A green ghost shows the exact slot before you commit.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">2</span>
+        <span class="process-text"><strong>Do I have to repeat it?</strong> No. Every matching item in the bag flies to its own slot, 0.12 seconds apart, so a full bag lands as a quick run of small hits.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">3</span>
+        <span class="process-text"><strong>Did it count?</strong> Each item pops as it lands, and the sign on the tray counts up.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">4</span>
+        <span class="process-text"><strong>Is this one done?</strong> A finished tray steams and shines, and pays a bonus.</span>
+      </li>
+    </ol>
+    <div class="case-image">
+      <video src="images/tidy_place.mp4" poster="images/tidy_place.webp" width="960" height="540" muted loop playsinline controls preload="none" aria-label="Gameplay clip: placing donuts, mugs and croissants on shelves"></video>
+      <div class="case-image-caption">Ghost preview, group placement, and the finished-tray celebration.</div>
+    </div>
+    <div class="callout insight">
+      <div class="callout-title">Design Decision: Less Feedback</div>
+      <p>I left out a number for every item placed. With up to 27 items landing in one go, that would be noise, and the tray sign already counts them. Earnings gather into a single “+N” next to the counter instead, and only the rare shelf bonus appears in the room itself.</p>
+    </div>
+  </div>
+
+  <hr class="case-divider">
+
+  <div class="case-section fade-in">
+    <div class="case-section-number">04</div>
+    <h2>An Economy Priced from the Level</h2>
+    <p>
+      Sorting earns beans, and beans buy upgrades from a café menu: a bigger bag, faster feet, a long throw, and three abilities. The level kept changing during production, so fixed prices would have gone stale every time we added a shelf. I started from a rule instead.
+    </p>
+    <div class="budget-bar"><div class="spend">~80% of all beans buys every upgrade</div><div class="rest">~20% spare</div></div>
+    <p class="budget-note">Every item pays 1 bean, once. Every finished shelf pays 10 more, once. The room itself sets the budget.</p>
+    <p>
+      In practice, a player who buys everything still has about a fifth of the earnings left to collect with the full toolkit. Nobody has to grind, because the total is always more than enough.
+    </p>
+    <ol class="process-list">
+      <li class="process-item">
+        <span class="process-number">1</span>
+        <span class="process-text"><strong>First version: weights.</strong> I gave each upgrade a share of the budget, and the game worked out prices from the level, snapped to round numbers. It stayed balanced on its own, but tuning a single price through weights was awkward.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">2</span>
+        <span class="process-text"><strong>Second version: prices by hand, with a live check.</strong> I designed an editor window that shows what the whole menu costs as a share of the room, warns about broken price steps, and lists when each upgrade becomes affordable. It updates while I type.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">3</span>
+        <span class="process-text"><strong>Rebalance.</strong> The window showed one version of the menu eating 95% of the room. I brought it back to 80%.</span>
+      </li>
+    </ol>
+    <div class="callout solution">
+      <div class="callout-title">Why It Worked</div>
+      <p>The rule gave me a target, and the tool showed how far I was from it. I kept control over single prices without losing sight of the whole economy.</p>
+    </div>
+  </div>
+
+  <hr class="case-divider">
+
+  <div class="case-section fade-in">
+    <div class="case-section-number">05</div>
+    <h2>Upgrades That Fit the Room</h2>
+    <p>
+      Upgrade values come from the level too. Trays hold between 8 and 27 items, so the bag grows until its top level can carry the largest tray in one trip.
+    </p>
+    <p>
+      The menu itself went through a simplification. Abilities used to have separate purchases for unlock, cooldown, count, and duration. Now each one is a single line, and every level improves everything about it at once.
+    </p>
+    <div class="callout insight">
+      <div class="callout-title">Iteration: The Long Throw</div>
+      <p>The first real throw had a charge-up, like in an action game. Reaching a tray meant tilting the camera up, and the arc then clipped the counter in front. I removed the charge: you aim at the tray, the arc turns green, and the item lands in its slot. Matching items in the bag follow it.</p>
+    </div>
+    <div class="case-image">
+      <video src="images/tidy_throw.mp4" poster="images/tidy_throw.webp" width="960" height="540" muted loop playsinline controls preload="none" aria-label="Gameplay clip: lifting matching items and throwing macarons onto trays"></video>
+      <div class="case-image-caption">Finding matching items, then throwing them onto trays across the room.</div>
+    </div>
+  </div>
+
+  <hr class="case-divider">
+
+  <div class="case-section fade-in">
+    <div class="case-section-number">06</div>
+    <h2>The Cat: From Noise to Character</h2>
+    <p>
+      The cat naps, brings presents, and knocks pastries off shelves. It is the only thing in the game that works against the player, so it is also the easiest one to get wrong.
+    </p>
+    <div class="callout problem">
+      <div class="callout-title">What Playtesting Showed</div>
+      <p>An external playtester finished a pre-release build and told us the knocking was cute the first time and noise after that. They wished that petting the cat would calm it down.</p>
+    </div>
+    <p>
+      Petting <em>already</em> calmed the cat. The mechanic existed, but the numbers hid it. So I left the system in place and retuned it.
+    </p>
+    <div class="case-table-wrap">
+      <table class="case-table">
+        <thead>
+          <tr><th></th><th>Before</th><th>After</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>First time the cat feels lonely</td><td>3 minutes into a new game</td><td>15 minutes</td></tr>
+          <tr><td>What one pet does</td><td>A quarter of the mood bar; a neglected cat stayed lonely</td><td>Fully happy for 15 minutes</td></tr>
+          <tr><td>Mischief in a normal mood</td><td>Possible, with no warning</td><td>Never</td></tr>
+          <tr><td>Before it knocks anything</td><td>Nothing</td><td>Comes to you, sits down, and meows</td></tr>
+          <tr><td>Which tray it picks</td><td>Preferred finished trays</td><td>No preference</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      If you ignore it, the mischief now <strong>escalates in steps</strong>, so the player can read cause and effect:
+    </p>
+    <ol class="process-list">
+      <li class="process-item">
+        <span class="process-number">1</span>
+        <span class="process-text"><strong>First ignored request:</strong> 1–2 items.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">2</span>
+        <span class="process-text"><strong>Second:</strong> 3–4 items.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">3</span>
+        <span class="process-text"><strong>Third:</strong> 6–8 items, then the cat leaves you alone for five minutes.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">4</span>
+        <span class="process-text"><strong>One pet at any point</strong> resets the whole sequence.</span>
+      </li>
+    </ol>
+    <div class="case-image">
+      <video src="images/tidy_cat.mp4" poster="images/tidy_cat.webp" width="960" height="540" muted loop playsinline controls preload="none" aria-label="Gameplay clip: the cat knocks cupcakes off a tray and brings one to the player"></video>
+      <div class="case-image-caption">Staged for the trailer: in normal play the cat stops at eight items. The present at the end is the everyday version.</div>
+    </div>
+    <div class="callout insight">
+      <div class="callout-title">Design Decision: No Mood Bar</div>
+      <p>A mood indicator would have solved the readability problem quickly, but a meter to keep filled turns a pet into a chore. We let the cat say it instead: it walks up and asks. For the same reason it waits until you are looking before it knocks something over or hands you a present.</p>
+    </div>
+  </div>
+
+  <hr class="case-divider">
+
+  <div class="case-section fade-in">
+    <div class="case-section-number">07</div>
+    <h2>Tools: The Level Is the Data</h2>
+    <p>
+      With about 3,000 items and 150+ trays, a separate spreadsheet of contents could easily drift away from the level. I made <strong>the shelf in the level the only source of truth</strong>.
+    </p>
+    <ol class="process-list">
+      <li class="process-item">
+        <span class="process-number">1</span>
+        <span class="process-text"><strong>Build the finished bakery.</strong> In the editor you place a shelf, choose an item, and set rows and columns. The filled shelf appears right away.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">2</span>
+        <span class="process-text"><strong>The game makes the mess.</strong> On start, every slot creates its own item and scatters it on the floor.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">3</span>
+        <span class="process-text"><strong>It always adds up.</strong> Every item has a home, so the level can always be completed and the counter is always right.</span>
+      </li>
+    </ol>
+    <p>
+      An editor window lists all shelves and items, flags problems, and exports to CSV. New content needs no code: a new donut flavor is a new asset.
+    </p>
+    <div class="case-image">
+      <img src="images/tidy_ghost.webp" alt="Pig buns on a tray with a green ghost in the last free slot and a sign reading 14 of 15" width="1600" height="900" loading="lazy">
+      <div class="case-image-caption">Each tray knows its item, its slots, and its count. The sign and the ghost both read from it.</div>
+    </div>
+  </div>
+
+  <hr class="case-divider">
+
+  <div class="case-section fade-in">
+    <div class="case-section-number">08</div>
+    <h2>After Launch</h2>
+    <p>
+      We shipped four patches in the first three weeks, and most changes came from reviews and discussions. The cat is the clearest example: some players wanted less of it, so we made it quieter and added options, and kept its character by default.
+    </p>
+    <div class="case-table-wrap">
+      <table class="case-table">
+        <thead>
+          <tr><th>Patch</th><th>Player feedback</th><th>What changed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.0.1 (release day)</td><td>The cat interrupts too often</td><td>Cat modes: as before, no presents, or keeps to himself</td></tr>
+          <tr><td>1.0.2</td><td>The cat is too loud</td><td>It calls three times, then waits quietly. In a seven-minute test of ignoring it, calls dropped from 37 to 18</td></tr>
+          <tr><td>1.0.3</td><td>Motion discomfort, no key rebinding, requests to play without the cat</td><td>A Comfort tab with field of view, key rebinding, and a No Cat option</td></tr>
+          <tr><td>1.0.4</td><td>Buying abilities without using them blocked the no-abilities achievement</td><td>It now counts abilities used, not bought</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr class="case-divider">
+
+  <div class="case-section fade-in">
+    <div class="case-section-number">09</div>
+    <h2>Key Takeaways</h2>
+    <ol class="process-list">
+      <li class="process-item">
+        <span class="process-number">→</span>
+        <span class="process-text"><strong>Check the numbers before adding a feature.</strong> The cat needed no new mechanic. It needed the existing one to be visible.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">→</span>
+        <span class="process-text"><strong>Warn first, then escalate.</strong> The same mischief feels like a personality when the player can see it coming, and like a bug when they cannot.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">→</span>
+        <span class="process-text"><strong>Balance with rules.</strong> “Everything costs 80% of the room” kept its meaning while the level changed. A plain price list would not have.</span>
+      </li>
+      <li class="process-item">
+        <span class="process-number">→</span>
+        <span class="process-text"><strong>Keep the default, add a choice.</strong> When players disagree, an option often serves them better than a compromise.</span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="case-footer-nav">
+    <a href="index.html#cases" class="case-nav-link">← All Case Studies</a>
+    <a href="case-crossout-systems.html" class="case-nav-link">Crossout Mobile: Systems Design →</a>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Clips play only while on screen, and never on their own if the visitor prefers less motion
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const clips = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) target.play().catch(() => {});
+        else target.pause();
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('video').forEach(v => clips.observe(v));
+  }
+});
+</script>
+
+</body>
+</html>

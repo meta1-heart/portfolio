@@ -549,6 +549,18 @@ section {
 .case-card:hover .case-link { gap: 12px; }
 .case-link::after { content: '→'; }
 
+/* Full-width case card: art on the left, text on the right */
+.case-card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+.case-card.wide .case-thumb { height: 100%; min-height: 300px; }
+.case-card.wide .case-thumb img { position: absolute; inset: 0; }
+.case-card.wide .case-thumb::after { display: none; }
+.case-card.wide .case-body { align-self: center; padding: 32px; }
+@media (max-width: 900px) {
+  .case-card.wide { grid-template-columns: 1fr; }
+  .case-card.wide .case-thumb { height: 280px; min-height: 0; }
+  .case-card.wide .case-body { padding: 24px 28px 28px; }
+}
+
 /* ===== PERSONAL PROJECTS ===== */
 .projects-subtitle {
   font-family: var(--font-display);
@@ -915,10 +927,11 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
       I design <span style="color: var(--accent);">systems</span> and <span style="color: var(--accent);">levels</span> that keep players coming back
     </p>
     <p class="hero-description fade-in stagger-2">
-      7+ years building progression, economy, combat balance, and gameplay spaces for live-service multiplayer titles — from first blockout to live ops.
+      7+ years building progression, economy, combat balance, and gameplay spaces, from live-service multiplayer to my own studio's first release: <a href="case-tidybakery.html">Tidy Bakery</a>, 97% positive on Steam.
     </p>
     <div class="hero-cta fade-in stagger-3">
       <a href="#cases" class="btn btn-primary">View Case Studies</a>
+      <a href="https://drive.google.com/file/d/1bczD_DIjT-2HUcjIFTKYfNwlvImvtts4/view" target="_blank" class="btn btn-outline">Download CV</a>
       <a href="#contact" class="btn btn-outline">Get In Touch</a>
     </div>
   </div>
@@ -1041,14 +1054,26 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   <h2 class="section-title fade-in">Case Studies</h2>
   <div class="cases-grid">
 
+    <a href="case-tidybakery.html" class="case-card wide fade-in stagger-1">
+      <div class="case-thumb">
+        <img src="images/tidy_mess.webp" alt="Tidy Bakery — a bakery room with pastries scattered over the floor" loading="lazy">
+      </div>
+      <div class="case-body">
+        <div class="case-category">Game & Systems Design</div>
+        <div class="case-title">Tidy Bakery: Keeping a Game You Can't Lose Interesting <span class="tag warm">Own Release</span></div>
+        <div class="case-desc">No timers, no penalties, about 3,000 pastries. How I designed the sorting loop, priced the economy from the level itself, and rebuilt the cat's behavior after a playtester called it noise.</div>
+        <span class="case-link">Read Case Study</span>
+      </div>
+    </a>
+
     <a href="case-crossout-systems.html" class="case-card fade-in stagger-1">
       <div class="case-thumb">
-        <img src="images/crossout.webp" alt="Crossout Mobile — systems, balance and economy case study" loading="lazy">
+        <img src="images/crossout.webp" alt="Crossout Mobile — vehicle and weapon rebalance case study" loading="lazy">
       </div>
       <div class="case-body">
         <div class="case-category">Systems Design</div>
-        <div class="case-title">Crossout Mobile: Balance, Economy & Progression <span class="tag warm">Live Service</span></div>
-        <div class="case-desc">Weapon balance for 30+ parts, crafting economy, progression pacing, retention loops — all driven by A/B testing and analytics.</div>
+        <div class="case-title">Crossout Mobile: Vehicle & Weapon Rebalance <span class="tag warm">Live Service</span></div>
+        <div class="case-desc">Two reworks that reshaped the meta: a new carrying capacity model and distinct weapon archetypes. Hover win rate went from 55% to 51–53%, tank tracks from 43–47% to about 50%.</div>
         <span class="case-link">Read Case Study</span>
       </div>
     </a>
@@ -1067,12 +1092,12 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
 
     <a href="case-mundfish.html" class="case-card fade-in stagger-3">
       <div class="case-thumb">
-        <img src="images/the_cube.webp" alt="The CUBE and Atomic Heart DLC 1 — UE5 multiplayer environments" loading="lazy">
+        <img src="images/the_cube.webp" alt="The CUBE — level design pipeline case study" loading="lazy">
       </div>
       <div class="case-body">
-        <div class="case-category">Level & Combat Design</div>
-        <div class="case-title">Atomic Heart DLC 1 & The CUBE <span class="tag warm">AAA</span></div>
-        <div class="case-desc">Large-scale multiplayer FPS environments in UE5. Combat scenario prototyping, level metrics, and playtest-driven iteration.</div>
+        <div class="case-category">Level Design Pipeline</div>
+        <div class="case-title">The CUBE: Building the Level Pipeline <span class="tag warm">AAA</span></div>
+        <div class="case-desc">Pre-production of a UE5 extraction shooter in the Atomic Heart universe: a modular building kit, shared level metrics, and mentoring on a team of six.</div>
         <span class="case-link">Read Case Study</span>
       </div>
     </a>
@@ -1112,11 +1137,12 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
       </div>
       <div class="featured-body">
         <div class="featured-title">Tidy Bakery</div>
-        <div class="featured-meta">Co-Founder · Game Design &amp; Code · Bun Games · Team of 2 · UE5</div>
+        <div class="featured-meta">Co-Founder · Game Design &amp; Architecture · Bun Games · Team of 2 · UE5</div>
         <div class="featured-desc">
-          Cozy first-person organizing game: put about 3,000 pastries back on their shelves while Grandpa's cat undoes your work. I own game design, code, and architecture: the sorting loop, the upgrade economy and abilities, cat behavior, and the in-editor tools for tuning the economy and validating the level. Self-published on Steam and Epic in 12 languages, with 97% positive Steam reviews in the first three weeks and patches driven by player feedback.
+          Cozy first-person organizing game: put about 3,000 pastries back on their shelves while Grandpa's cat undoes your work. I own game design and architecture, with code written by AI to my specs: the sorting loop, the upgrade economy and abilities, cat behavior, and the in-editor tools for tuning the economy and validating the level. Self-published on Steam and Epic in 12 languages, with 97% positive Steam reviews in the first three weeks and patches driven by player feedback.
         </div>
         <div class="featured-links">
+          <a href="case-tidybakery.html" class="store-chip">Case Study →</a>
           <a href="https://store.steampowered.com/app/5322140/Tidy_Bakery/" target="_blank" class="store-chip">Steam Page ↗</a>
           <a href="https://store.epicgames.com/p/tidy-bakery-a364d8" target="_blank" class="store-chip">Epic Games ↗</a>
           <a href="https://youtu.be/lcDBL4ZYvEs" target="_blank" class="store-chip">Trailer ↗</a>
